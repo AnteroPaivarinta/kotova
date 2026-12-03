@@ -1,3 +1,6 @@
+
+
+
 # Shift Scheduling Application
 
 A shift scheduling application built with React and TypeScript for managing and tracking employee work shifts in a cleaning company.
@@ -52,8 +55,7 @@ These improvements would make the application more suitable for production use, 
 
 A demonstration video of the application is available below.
 
-[Demo](demo/Kotova.mp4)
-
+https://github.com/user-attachments/assets/1503e6d4-763c-4a96-bfb0-8f9f93888f1b
 ## Getting Started
 
 ### Installation
