@@ -33,6 +33,20 @@ A shift scheduling application built with React and TypeScript for managing and 
 - Multiple calendar views.
 - Automatic calculation of weekly working hours.
 
+## Possible Future Improvements
+
+If more time had been available, several additional features and improvements could have been implemented:
+
+- **PostgreSQL Database** – Store employee information, shifts, and other application data in a persistent relational database instead of managing data only in the application.
+- **User Authentication** – Implement personal employee accounts with secure login functionality. Employees would only be able to access their own schedules, while managers would have additional permissions to manage shifts and employees.
+- **Azure Deployment** – Deploy the application to Microsoft Azure to make it accessible online.
+- **Docker** – Containerize the application to simplify development, deployment, and environment configuration.
+- **Unit Testing** – Add automated unit tests to verify individual functions and components, especially working-hour calculations and shift management.
+- **Backend API** – Implement a backend service to handle database operations, authentication, and business logic.
+- **Improved Error Handling** – Add more comprehensive error handling and input validation to improve application reliability.
+
+These improvements would make the application more suitable for production use, improve maintainability, and provide a more complete shift management solution.
+
 ## Getting Started
 
 ### Installation
