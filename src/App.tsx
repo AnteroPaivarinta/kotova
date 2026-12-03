@@ -5,6 +5,9 @@ import './index.css';
 
 import EmployeeDashBoard from './components/EmployeeDashboard';
 import ManagerDashBoard from './components/ManagerDashboard';
+import EmployeeDashboard from './components/EmployeeDashboard';
+import { EventsProvider } from './components/EventsContext';
+import ManagerDashboard from './components/ManagerDashboard';
 
 const App = () => {
   const [isManager, setIsManager] = useState(true);
@@ -13,25 +16,22 @@ const App = () => {
     setIsManager(event.target.checked);
   };
 
-  
-
-  return (
-    <div>
+   return (
+    <EventsProvider>
       <div>
-        Employee
-        <Switch
-          checked={isManager}
-          onChange={handleSwitch}
-        />
-        Manager
-      </div>
+        <div>
+          Employee
+          <Switch checked={isManager} onChange={handleSwitch} />
+          Manager
+        </div>
 
-      {isManager ? (
-        <ManagerDashBoard />
-      ) : (
-        <EmployeeDashBoard />
-      )}
-    </div>
+        {isManager ? (
+          <ManagerDashboard />
+        ) : (
+          <EmployeeDashboard />
+        )}
+      </div>
+    </EventsProvider>
   );
 };
 

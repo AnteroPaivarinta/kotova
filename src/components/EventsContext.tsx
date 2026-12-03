@@ -1,6 +1,7 @@
 import { createContext, useContext, useState } from 'react';
 import type { Dispatch, SetStateAction, ReactNode } from 'react';
 import type { EventInput } from '@fullcalendar/react';
+import initialEvents from './InitialEvents';
 
 interface EventsContextType {
   events: EventInput[];
@@ -10,10 +11,7 @@ interface EventsContextType {
 const EventsContext = createContext<EventsContextType | undefined>(undefined);
 
 export const EventsProvider = ({ children }: { children: ReactNode }) => {
-  const [events, setEvents] = useState<EventInput[]>([
-    { id: '1', title: 'Työntekijä 1 (7,5 h)', date: '2026-11-30' },
-    { id: '2', title: 'Työntekijä 2 (4 h)', date: '2026-11-30' },
-  ]);
+  const [events, setEvents] = useState<EventInput[]>(initialEvents());
 
   return (
     <EventsContext.Provider value={{ events, setEvents }}>
