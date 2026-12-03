@@ -52,7 +52,7 @@ These improvements would make the application more suitable for production use, 
 
 A demonstration video of the application is available below.
 
-<video src="src/assets/Kotova.mp4" controls width="100%"></video>
+<video src="demo/Kotova.mp4" controls width="100%"></video>
 
 ## Getting Started
 
