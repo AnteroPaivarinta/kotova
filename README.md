@@ -21,6 +21,7 @@ A shift scheduling application built with React and TypeScript for managing and 
 - Drag and drop shifts to reschedule them.
 - View employees' weekly working hours.
 - Manage employee schedules from a single calendar view.
+- Automatic Shift Reassignment – When a shift is deleted by either a manager or an employee, the application searches for another employee who has fewer than 37.5 scheduled working hours for the week and can take over the shift.
 
 ### Employee
 - View personal work shifts.
@@ -47,6 +48,12 @@ If more time had been available, several additional features and improvements co
 
 These improvements would make the application more suitable for production use, improve maintainability, and provide a more complete shift management solution.
 
+## Demo
+
+A demonstration video of the application is available below.
+
+<video src="src/assets/Kotova.mp4" controls width="100%"></video>
+
 ## Getting Started
 
 ### Installation
@@ -55,3 +62,8 @@ Install project dependencies:
 
 ```bash
 npm install
+
+### **2. Run the project**
+
+```bash
+npm run dev
