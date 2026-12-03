@@ -19,11 +19,10 @@ import employees from './employees';
 import calculateEmployeeHours from '../functions/calculateEmployeeHours';
 
 export const CalendarComponent = ({ employeeId }: CalendarProps) => {
-
-  // Haetaan tapahtumat Contextista
   const { events, setEvents } = useEvents();
 
-  // Suodatetaan tapahtumat työntekijän ID:n perusteella
+  // Employee näkee vain omat vuoronsa.
+  // Manager näkee kaikki vuorot.
   const visibleEvents = employeeId
     ? events.filter(
         (event) =>
@@ -32,11 +31,10 @@ export const CalendarComponent = ({ employeeId }: CalendarProps) => {
       )
     : events;
 
-  // Poistetaan tapahtuma ja etsitään korvaava työntekijä
+  // Managerin toiminto: vaihdetaan vuoron työntekijä.
   const handleEventClick = (info: EventClickInfo) => {
-
     const confirmed = window.confirm(
-      `Haluatko varmasti poistaa tapahtuman "${info.event.title}" ja korvata sen toisella työntekijällä?`
+      `Haluatko varmasti vaihtaa työntekijän vuorosta "${info.event.title}"?`
     );
 
     if (!confirmed) return;
@@ -46,13 +44,9 @@ export const CalendarComponent = ({ employeeId }: CalendarProps) => {
 
     if (!start || !end) return;
 
-    // Muodostetaan päivämäärä muodossa YYYY-MM-DD
     const date = start.toLocaleDateString('sv-SE');
-
-    // Selvitetään nykyisen työntekijän ID
     const currentEmployeeId = info.event.extendedProps.employee?.id;
 
-    // Etsitään korvaava työntekijä
     const replacementEmployee = employees.find(
       (employee: IEmployee) => {
         if (employee.id === currentEmployeeId) return false;
@@ -61,18 +55,15 @@ export const CalendarComponent = ({ employeeId }: CalendarProps) => {
       }
     );
 
-    // Poistetaan alkuperäinen tapahtuma
     const editedEvents = events.filter(
-      (event: EventInput) => event.id !== info.event.id
+      (event) => event.id !== info.event.id
     );
 
-    // Jos korvaavaa työntekijää ei löydy, poistetaan tapahtuma
     if (!replacementEmployee) {
       setEvents(editedEvents);
       return;
     }
 
-    // Luodaan uusi tapahtuma samoilla ajoilla
     const editedEvent: EventInput = {
       id: info.event.id,
       title: replacementEmployee.name,
@@ -82,9 +73,22 @@ export const CalendarComponent = ({ employeeId }: CalendarProps) => {
     };
 
     editedEvents.push(editedEvent);
-
-    // Päivitetään Context
     setEvents(editedEvents);
+  };
+
+  // Employee voi poistaa oman työvuoronsa.
+  const handleCancelShift = (info: EventClickInfo) => {
+    const confirmed = window.confirm(
+      `Haluatko varmasti perua työvuoron "${info.event.title}"?`
+    );
+
+    if (!confirmed) return;
+
+    setEvents((prevEvents) =>
+      prevEvents.filter(
+        (event) => event.id !== info.event.id
+      )
+    );
   };
 
   return (
@@ -97,7 +101,11 @@ export const CalendarComponent = ({ employeeId }: CalendarProps) => {
         interactionPlugin,
       ]}
       editable={!employeeId}
-      eventClick={employeeId ? undefined : handleEventClick}
+      eventClick={
+        employeeId
+          ? handleCancelShift
+          : handleEventClick
+      }
       headerToolbar={{
         start: 'today prev,next title',
         end: 'dayGridMonth,dayGridWeek,listWeek',
